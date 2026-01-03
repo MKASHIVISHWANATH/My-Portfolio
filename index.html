@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M Kashi Vishwanath | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #3b82f6; /* Bright Blue */
+            --secondary: #1e293b; /* Dark Blue-Grey */
+            --bg-dark: #0f172a; /* Very Dark Background */
+            --text-light: #f1f5f9;
+            --text-gray: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- HEADER --- */
+        header {
+            background-color: rgba(15, 23, 42, 0.95);
+            padding: 20px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+
+        nav a {
+            margin-left: 25px;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+        nav a:hover { color: var(--primary); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .hero h1 span { color: var(--primary); }
+        .hero p { font-size: 1.2rem; color: var(--text-gray); max-width: 600px; margin-bottom: 30px; }
+        
+        .btn {
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 5px;
+            font-weight: bold;
+            border: 2px solid var(--primary);
+        }
+        .btn:hover { background-color: transparent; color: var(--primary); }
+
+        /* --- SECTIONS COMMON --- */
+        section { padding: 80px 10%; }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: 10px auto 0;
+        }
+
+        /* --- ABOUT & EDUCATION --- */
+        .education-card {
+            background-color: var(--secondary);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+        .date { color: var(--text-gray); font-size: 0.9rem; margin-bottom: 5px; display: block;}
+
+        /* --- SKILLS --- */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+        .skill-tag {
+            background-color: var(--secondary);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid #334155;
+            font-weight: 500;
+        }
+        .skill-tag i { color: var(--primary); margin-right: 8px; }
+
+        /* --- PROJECTS --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .project-card {
+            background-color: var(--secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid #334155;
+        }
+        .project-card:hover { transform: translateY(-5px); }
+        
+        .project-content { padding: 25px; }
+        .project-content h3 { color: var(--primary); margin-bottom: 10px; }
+        .tech-stack { 
+            margin-top: 15px; 
+            font-size: 0.85rem; 
+            color: var(--text-gray); 
+            font-family: monospace;
+        }
+
+        /* --- CONTACT --- */
+        .contact-container {
+            text-align: center;
+        }
+        .contact-item {
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+        .contact-item i { color: var(--primary); margin-right: 10px; }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #020617;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            section { padding: 60px 5%; }
+            header { padding: 15px 5%; }
+            nav { display: none; } /* Simplified for single file */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">MKV.</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>Hi, I'm <span>M Kashi Vishwanath</span></h1>
+        <p>B.Tech ECE Student | IoT Enthusiast | Python Developer</p>
+        <div style="margin-top: 20px;">
+            <a href="#projects" class="btn">View My Work</a>
+        </div>
+    </div>
+
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <p style="margin-bottom: 30px; text-align: center;">
+                I am an Electronics and Communication Engineering student at Karunya Institute of Technology and Sciences. I am passionate about Embedded Systems, IoT, and programming with Python. I actively participate in hackathons and enjoy building hardware-integrated software solutions.
+            </p>
+
+            <h3 style="margin-bottom: 20px;">Education</h3>
+            
+            <div class="education-card">
+                <h3>Karunya Institute of Technology and Sciences</h3>
+                <span class="date">Aug 2023 – May 2027 | Coimbatore, TN</span>
+                <p>Bachelor of Technology in Electronics and Communication Engineering</p>
+                <p>CGPA: 6.03</p>
+            </div>
+
+            <div class="education-card">
+                <h3>Sri Balaji Junior College</h3>
+                <span class="date">May 2022 – May 2023</span>
+                <p>Intermediate (MPC)</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" style="background-color: #162032;">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-tag"><i class="fab fa-python"></i>Python</div>
+            <div class="skill-tag"><i class="fab fa-html5"></i>HTML</div>
+            <div class="skill-tag"><i class="fas fa-microchip"></i>Embedded C</div>
+            <div class="skill-tag"><i class="fas fa-server"></i>Docker</div>
+            <div class="skill-tag"><i class="fab fa-git-alt"></i>Git & GitHub</div>
+            <div class="skill-tag"><i class="fas fa-code"></i>VS Code</div>
+            <div class="skill-tag"><i class="fas fa-robot"></i>Arduino & ESP8266</div>
+            <div class="skill-tag"><i class="fas fa-microchip"></i>Raspberry Pi 4</div>
+            <div class="skill-tag"><i class="fas fa-eye"></i>OpenCV</div>
+            <div class="skill-tag"><i class="fas fa-wave-square"></i>MATLAB</div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">My Projects</h2>
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <div class="project-content">
+                    <h3>Driver Safety Monitoring System</h3>
+                    <p>A camera-based system using Raspberry Pi and ESP8266 to detect driver sleepiness via OpenCV. It automatically stops the robot car to prevent accidents when fatigue is detected.</p>
+                    <div class="tech-stack">Python 3, OpenCV, Tkinter, Raspberry Pi 4, ESP8266</div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <h3>Smart Parking Slot Detection</h3>
+                    <p>A "Smart Eye" system using MATLAB and Image Processing (Canny Edge Detection) to automatically identify if a parking spot is Free or Taken in real-time.</p>
+                    <div class="tech-stack">MATLAB, Image Processing, Gaussian Blur</div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-content">
+                    <h3>IoT Robot Car (App-Controlled)</h3>
+                    <p>Designed a Wi-Fi-controlled robotic vehicle capable of remote navigation using the Blynk Cloud app. Integrated environmental monitoring sensors.</p>
+                    <div class="tech-stack">ESP8266 (NodeMCU), C++, Blynk Cloud, L298N Driver</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="certs" style="background-color: #162032;">
+        <h2 class="section-title">Certifications & Awards</h2>
+        <ul style="max-width: 800px; margin: 0 auto; list-style: disc; padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Hackathon Winner:</strong> Pi Intelligence Workshop at Karunya Institute of Technology and Sciences.</li>
+            <li style="margin-bottom: 10px;"><strong>SmartPark IoT/RFID:</strong> Certification from AICTE, MSME.</li>
+            <li style="margin-bottom: 10px;"><strong>SCADA Systems:</strong> Training with Rail Vikas Nigam (Railway Electrification Project).</li>
+            <li style="margin-bottom: 10px;"><strong>Introduction to Data Science:</strong> Cisco Networking Academy.</li>
+        </ul>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-container">
+            <p style="margin-bottom: 30px; color: var(--text-gray);">
+                I am currently open to internships and project collaborations.
+            </p>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i> <a href="mailto:mkashi@karunya.edu.in">mkashi@karunya.edu.in</a>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i> <a href="tel:+919392382091">+91 93923 82091</a>
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-linkedin"></i> <a href="#">LinkedIn Profile</a> </div>
+            <div class="contact-item">
+                <i class="fab fa-github"></i> <a href="#">GitHub Profile</a> </div>
+            <p style="margin-top: 20px; font-size: 0.9rem; color: var(--text-gray);">
+                Location: Anantapur, Andhra Pradesh / Coimbatore, Tamil Nadu
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 M Kashi Vishwanath. Built with HTML & CSS.</p>
+    </footer>
+
+</body>
+</html>
